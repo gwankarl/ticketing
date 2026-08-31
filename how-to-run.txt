@@ -1,0 +1,18 @@
+1)Make sure docker desktop and kubernetes is installed.
+2)make sure skaffold is installed
+3)map localhost ip to ticketing.dev in etc/hosts file
+4)Create jwt secret with command (imperative approach). Containers won't start up without it
+kubectl create secret generic jwt-secret --from-literal=JWT_KEY=asdf
+5)Run Skaffold dev command
+ 
+Debugging:
+The skaffold dev command when i look the Dockerfile will it install the dev dependencies in the pods or not
+->I know why the --omit-dev flag is there so i don't have to redownload the mongodb memory server every time i have to rebuild the image using skaffold
+->so when installing, npm will not install the dev dependencies
+->if that is the case, how is the application suppose to work correctly if it is missing the dev dependencies
+->Right so now just figured out why i installed the mongodb-memory server. was for testing purposes. needed an extra database diffferent from production one for testing locally. did not need to use it in the cluster
+->Need to create the jwt secret in the kubernetes cluster so all the other pods can access it in the cluster 
+
+wont run the skaffold dev command yet will only do that when i reach the time to do so 
+
+In order to create a mongodb instance, we create a pod running mongodb instance and a service to access it kubernetes file 
