@@ -2,6 +2,7 @@ import mongoose from 'mongoose';
 import { app } from './app';
 
 const start = async () => {
+  console.log('Starting Up');
   try {
     await mongoose.connect(process.env.MONGO_URI!);
     console.log('Connected to MongoDb');
